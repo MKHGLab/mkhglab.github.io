@@ -1,1 +1,313 @@
-<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=https://sites.google.com/view/mkhg-lab"><title>MKHG Lab</title><a href="https://sites.google.com/view/mkhg-lab">MKHG Lab</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MKHG Lab · Apps for iOS & Android</title>
+<meta name="description" content="MKHG Lab is an independent studio making useful iOS and Android apps: Quran & prayer apps, expense tracking, document scanning, news and more. 26 apps on the App Store and Google Play.">
+<meta property="og:title" content="MKHG Lab · Apps for iOS & Android">
+<meta property="og:description" content="An independent studio with 26 apps on the App Store and Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mkhglab.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23059669'/><text x='50' y='64' font-size='34' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800'>MK</text></svg>">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f5f8f7; --card:#ffffff; --text:#0f172a; --muted:#5b6474;
+    --line:#e3e8e6; --accent:#059669; --accent2:#0ea5e9; --chip:#e7f6f0; --chipText:#065f46;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0a0f0d; --bg2:#0f1513; --card:#131a18; --text:#e7ecea; --muted:#9aa7a2;
+      --line:#21302b; --accent:#34d399; --accent2:#38bdf8; --chip:#12302a; --chipText:#a7f3d0;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);
+      backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+        color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted);font-size:.94rem;font-weight:500}
+  nav ul a:hover{color:var(--text);text-decoration:none}
+  @media (max-width:720px){nav ul{display:none}}
+
+  .hero{padding:92px 0 60px;text-align:center;background:
+        radial-gradient(700px 340px at 50% -10%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%)}
+  .eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:var(--chipText);background:var(--chip);
+           padding:4px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(2.3rem,5.5vw,3.8rem);line-height:1.08;margin:0 auto 18px;letter-spacing:-.035em;max-width:820px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 auto 30px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.95rem;
+       border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme:dark){.btn.primary{color:#04261b}}
+  .btn svg{width:18px;height:18px}
+
+  .icons-strip{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+  .icons-strip img{width:56px;height:56px;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--card)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}
+  .stat b{display:block;font-size:1.8rem;letter-spacing:-.02em;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.9rem}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  section{padding:72px 0}
+  section.alt{background:var(--bg2)}
+  h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .filter{font:inherit;font-size:.88rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+          background:var(--card);color:var(--muted);cursor:pointer}
+  .filter:hover{color:var(--text)}
+  .filter.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme:dark){.filter.on{color:#04261b}}
+
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .app{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+       box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+  .app:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+  .app img{width:64px;height:64px;border-radius:15px;flex:none;background:var(--bg2);border:1px solid var(--line)}
+  .app h3{margin:0;font-size:1.02rem}
+  .app p{margin:2px 0 10px;color:var(--muted);font-size:.9rem}
+  .stores{display:flex;gap:8px;flex-wrap:wrap}
+  .store{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:8px;border:1px solid var(--line);color:var(--text);display:inline-flex;gap:6px;align-items:center}
+  .store:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+  .store svg{width:13px;height:13px}
+  .more{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+
+  .oss{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+  .repo:hover{text-decoration:none;border-color:var(--accent)}
+  .repo h3{margin:0 0 6px;font-size:1rem;display:flex;align-items:center;gap:8px}
+  .repo h3 svg{width:16px;height:16px;color:var(--muted)}
+  .repo p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+  .repo small{color:var(--muted);font-size:.8rem}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#F05138}
+
+  .about{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);
+         border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+  .about img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+  .about h3{margin:0 0 6px;font-size:1.2rem}
+  .about p{margin:0 0 12px;color:var(--muted)}
+  @media (max-width:640px){.about{grid-template-columns:1fr;text-align:center}.about img{margin:0 auto}}
+
+  .support{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .box h3{margin:0 0 6px;font-size:1.05rem}
+  .box p{margin:0 0 14px;color:var(--muted)}
+  .box ul{margin:0 0 14px;padding-left:18px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">MK</span>MKHG Lab</a>
+    <ul>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#open-source">Open source</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="https://sites.google.com/view/mkhg-lab/privacy-policy">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Independent app studio · since 2013</span>
+    <h1>Small, useful apps for <span class="grad">everyday life</span>.</h1>
+    <p class="lead">MKHG Lab makes iOS and Android apps for faith, money, documents and news. They're simple, fast and built with care.</p>
+    <div class="btns">
+      <a class="btn primary" href="#apps">Browse our apps</a>
+      <a class="btn" href="https://apps.apple.com/nz/developer/md-kamrul-hasan/id6784673455">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46a4.24 4.24 0 0 0-3.34-1.8c-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79a4.45 4.45 0 0 0-3.77 2.28c-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.8.75 3.01.72c1.25-.02 2.04-1.12 2.8-2.23a9.9 9.9 0 0 0 1.27-2.6 4.03 4.03 0 0 1-2.49-3.68ZM14.07 5.85A4.1 4.1 0 0 0 15.04 3a4.18 4.18 0 0 0-2.7 1.4 3.9 3.9 0 0 0-1 2.8 3.46 3.46 0 0 0 2.73-1.35Z"/></svg>App Store</a>
+      <a class="btn" href="https://play.google.com/store/apps/developer?id=MKHG+Lab">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.36-.2-.6-.6-.6-1.07V2.87c0-.46.24-.87.6-1.07Zm11.3 9.1L5.3 1.3l12.03 6.9-2.43 2.7Zm0 2.2 2.43 2.7L5.3 22.7l9.6-9.6Zm3.8-4.1 2.7 1.55c.8.46.8 1.62 0 2.08l-2.7 1.55-2.62-2.18 2.62-3Z"/></svg>Google Play</a>
+    </div>
+    <div class="icons-strip" id="strip"></div>
+    <div class="stats">
+      <div class="stat"><b>26</b><span>apps published</span></div>
+      <div class="stat"><b>6</b><span>on the App Store</span></div>
+      <div class="stat"><b>20</b><span>on Google Play</span></div>
+      <div class="stat"><b>2013</b><span>building since</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="apps" class="alt">
+  <div class="wrap">
+    <h2>Our apps</h2>
+    <p class="sub">Every app we've published, with links to the App Store and Google Play.</p>
+    <div class="filters" id="filters"></div>
+    <div class="apps" id="appGrid"></div>
+    <div class="more">
+      <a class="btn" href="https://apps.apple.com/nz/developer/md-kamrul-hasan/id6784673455">All iOS apps on the App Store →</a>
+      <a class="btn" href="https://play.google.com/store/apps/developer?id=MKHG+Lab">All Android apps on Google Play →</a>
+    </div>
+  </div>
+</section>
+
+<section id="open-source">
+  <div class="wrap">
+    <h2>Open source</h2>
+    <p class="sub">Free iOS libraries from <a href="https://github.com/MKHGLab">github.com/MKHGLab</a>.</p>
+    <div class="oss" id="ossGrid"></div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="sub">The person behind MKHG Lab.</p>
+    <div class="about">
+      <img src="https://github.com/kamrul-cse.png?size=240" alt="Md. Kamrul Hasan">
+      <div>
+        <h3>Md. Kamrul Hasan</h3>
+        <p>I'm a mobile engineer with 10 years of experience. I was the first iOS engineer at Pathao and Deligram, and I started MyRobi and My Cirkle for Robi Axiata. MKHG Lab is where I build my own apps and open-source tools.</p>
+        <a class="btn" href="https://kamrul-cse.github.io">See my portfolio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Support & contact</h2>
+    <p class="sub">Questions, bug reports or ideas? We read every message.</p>
+    <div class="support">
+      <div class="box">
+        <h3>Email us</h3>
+        <p>To help us answer quickly, please include:</p>
+        <ul>
+          <li>which app you're writing about</li>
+          <li>your device and OS version</li>
+          <li>what you expected, and what happened instead</li>
+        </ul>
+        <a class="btn primary" href="mailto:mkhglab@gmail.com">mkhglab@gmail.com</a>
+      </div>
+      <div class="box">
+        <h3>Privacy</h3>
+        <p>How our apps handle your data, and what we never collect.</p>
+        <a class="btn" href="https://sites.google.com/view/mkhg-lab/privacy-policy">Read the privacy policy →</a>
+      </div>
+      <div class="box">
+        <h3>News</h3>
+        <p>Updates and announcements about our apps.</p>
+        <a class="btn" href="https://sites.google.com/view/mkhg-lab/news">See the latest news →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> MKHG Lab</span>
+    <span><a href="https://sites.google.com/view/mkhg-lab/privacy-policy">Privacy policy</a> · <a href="mailto:mkhglab@gmail.com">Contact</a> · <a href="https://github.com/MKHGLab">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  const P = id => 'https://play-lh.googleusercontent.com/' + id + '=s128';
+  const A = p => 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource' + p + '/Placeholder.mill/256x256Icon.ApSiOS01-75.webp';
+  const apple = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46a4.24 4.24 0 0 0-3.34-1.8c-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79a4.45 4.45 0 0 0-3.77 2.28c-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.8.75 3.01.72c1.25-.02 2.04-1.12 2.8-2.23a9.9 9.9 0 0 0 1.27-2.6 4.03 4.03 0 0 1-2.49-3.68ZM14.07 5.85A4.1 4.1 0 0 0 15.04 3a4.18 4.18 0 0 0-2.7 1.4 3.9 3.9 0 0 0-1 2.8 3.46 3.46 0 0 0 2.73-1.35Z"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.36-.2-.6-.6-.6-1.07V2.87c0-.46.24-.87.6-1.07Zm11.3 9.1L5.3 1.3l12.03 6.9-2.43 2.7Zm0 2.2 2.43 2.7L5.3 22.7l9.6-9.6Zm3.8-4.1 2.7 1.55c.8.46.8 1.62 0 2.08l-2.7 1.55-2.62-2.18 2.62-3Z"/></svg>';
+
+  // cat: faith | tools | news | kids
+  const apps = [
+    {name:'RevEx Expense Tracker', desc:'Daily income & expenses, budgets and insights', cat:'tools',
+     icon:A('221/v4/5b/7e/31/5b7e31b5-5ad7-8889-1dc0-55563753b3fc'), ios:'https://apps.apple.com/nz/app/revex-money-expense-tracker/id6786985597', android:'com.mkhglab.revex'},
+    {name:'DocuScan', desc:'Scan, OCR & sign documents, all on-device', cat:'tools',
+     icon:A('221/v4/ea/df/da/eadfda3e-8b5d-23e1-5a7f-18680517ed16'), ios:'https://apps.apple.com/nz/app/docuscan-ai-based-camscanner/id6785069572', android:'com.mkhglab.camscanner'},
+    {name:'Azan: Prayer Times & Qibla', desc:'Accurate prayer times, Azan & Qibla direction', cat:'faith',
+     icon:A('211/v4/d9/21/c1/d921c197-0983-777c-e9dc-87f0097bcb1d'), ios:'https://apps.apple.com/nz/app/azan-muslim-prayer-time/id6786794851', android:'com.mkhglab.azan'},
+    {name:'Nurani Quran Audio', desc:'Read and listen to the Quran', cat:'faith',
+     icon:A('221/v4/22/05/b6/2205b6d9-a296-8578-e830-4d6ba253d45c'), ios:'https://apps.apple.com/nz/app/nurani-quran-audio-%E0%A6%A8-%E0%A6%B0-%E0%A6%A8/id6784673453', android:'com.mkhglab.nuraniquran'},
+    {name:'Patrika', desc:'All Bangladeshi newspapers in one app', cat:'news',
+     icon:A('211/v4/35/c7/18/35c718e6-91a8-0516-9bad-aa17abb83ee0'), ios:'https://apps.apple.com/nz/app/patrika/id6800798594', android:'com.mkhglab.newspaper'},
+    {name:'My Slate: Bangla Handwriting', desc:'Tracing practice for Bangla and ABC, with every stroke scored', cat:'kids',
+     icon:A('221/v4/0e/9f/da/0e9fda2b-0d03-7de4-3220-16d506bc6619'), ios:'https://apps.apple.com/nz/app/my-slate-bangla-handwriting/id6804670053'},
+
+    {name:'Tasbih: Digital Dhikr Counter', desc:'A simple digital tasbih', cat:'faith', icon:P('FqyGloVGnkq4t2sf1LIhpj9VABTyYdF3v8LddNAeuA4ed0bQgCY7IUjcN_gXtfDIbp9M4w3jxakuHRbnsD3rOw'), android:'com.mkhglab.tasbih'},
+    {name:'15 Lines Hifz Quran', desc:'15-line Saudi print with audio recitation', cat:'faith', icon:P('4ExG4_MV2o_PwVexSvEI75DQyDEh_HB1VVBHkIFOJ2mN2Tf5dUeCu9NujQFkHLEuBEwLh4ZhFgSPoXH9si0-7g'), android:'com.addinsoft.hifzquran'},
+    {name:'16 Lines Hifz Quran', desc:'16-line print with audio recitation', cat:'faith', icon:P('TsipIebrsLT2zaPhAadTtcHh1FKs-7dcTM_jBfQ5RPitOK8MVlIqbLoFyYZsdpD9pBMsDkw7Lc2-8LhpQHHF'), android:'com.mkhglab.hifzquran16'},
+    {name:'Salatun Nabi (SAW)', desc:'Durood and Salawat collection', cat:'faith', icon:P('GU8yLIqfvVtSsf31t1-tZML7ewU_VvZZIK2FeIx076OJW_U5XVePJ5vrPONcJabTE8WkKoU0TQGXMqt3ebDR'), android:'com.mkhglab.salatunnabi'},
+    {name:'Al Quran Arabic + Audio', desc:'Arabic Quran with audio tilawat', cat:'faith', icon:P('iJU1a5VUxG4ONt90bmNLqJvZbAnP4XpPCrpTMuxMEEJDrejsUFIRJiT4Efm0fDJ8oXJTyEmCXemtEPcWKLZJ'), android:'com.mkhglab.alquranarabicbanglaaudio'},
+    {name:'Al-Quran Bangla', desc:'The Quran with Bangla translation', cat:'faith', icon:P('v-LWyKCiIwuul34gBoy2pqv1G2ELEe-BDMqi6afyrvyQfl_P6B8opF2lKWBfOPl1mFB3Li4Y0SE3thuBJuaA'), android:'com.addinsoft.banglaquran'},
+    {name:'Islamic Ringtones', desc:'A collection of Islamic ringtones', cat:'faith', icon:P('gGmUAHkyWWVh8Jjj3mYS_ThWjS4I0h7jaMQNBComEvjLvVVxMVFPPce1UCdqlfa3fezqrGodynFBGzLyF3OffYs'), android:'com.mkhglab.ringtones'},
+    {name:'AI Step Counter', desc:'Step & activity tracking', cat:'tools', icon:P('q1cwd7_wJrNkCksX8FeCoEJYbm-4Mcku5aTAnfq4tMEcLD4PRVsxFaFmt7GoDQiQ6RMCeLOr4oKu7nJuLZ2BeQ'), android:'com.mkhglab.stepcounter'},
+    {name:'Android TV AI Remote', desc:'Control your TV from your phone', cat:'tools', icon:P('I1rD3exPmuQUe9Oh3xnOmhceKYQrWwlz1CbQ_5VSKIX-sqMbjsrzcYeAWWXCP3ysCN4FKtLARIKAuvxBfgnk'), android:'com.mkhglab.smartremote'},
+    {name:'Wi-Fi, QR & Barcode Scanner', desc:'Fast QR, barcode & Wi-Fi code scanner', cat:'tools', icon:P('DzSME_G4aezQy8N0Is-Gy_vZMuBy0Ufjie-xCJp7OsVQVylpQdig8R0r2dvp7mDEGLGS-CrZuP93xLbZt3d7xV4'), android:'com.mkhglab.barcodescaner'},
+    {name:'AI Smart Cache Cleaner', desc:'Free up space on your phone', cat:'tools', icon:P('uQkaXSOkp75DQFkskyDBu5Aj1mHAl0pJXA-KX9IJSePVTvBNW5o-2NDwvW2VAwvf2VUWZd7fzt8StpZWKw-yhoc'), android:'com.mkhglab.cleaner'},
+    {name:'Find Near Places', desc:'Find places around you', cat:'tools', icon:P('pZNy4YI7TKiePvsiEFK8MgiEeLkzP7jpocazcgg6J-R75F7j9EUO13O0kBfW8UIk749RR7VFV-vLf_9OMQds2Ng'), android:'com.addinsoft.findnearme'},
+    {name:'Age Calculator', desc:'Your exact age from your date of birth', cat:'tools', icon:P('e3BY3_eUkTkKueOTlGVUbqdQEr5PlOPT1NoSUBUy4Hx33nof4y-Ek12d9YTkTPKHdIUuDzBNmFIiBbiuvztx'), android:'com.mkhglab.agecalculator'},
+    {name:'My Tube: Live TV', desc:'Live TV channels', cat:'news', icon:P('-JMNL_XZAVqhBWmeNb8Vt4ZYJcsDSge0fmFdLgsW46D22xI8KYcX8tEwO_wAGUm_P2FqsgkkuMcpllY5JcrP6ZY'), android:'com.mkhglab.myyoutube'},
+    {name:'Magic Slate', desc:'A drawing slate for kids', cat:'kids', icon:P('Pux9Fh_slBd1dmZZzuVXJbcWs3FtnazULu4CVkh_wktrQn-FdSYMWvizETZfYMdGlYWPhf5Xuht5Aiw29tcv'), android:'com.mkhglab.slate'},
+  ];
+
+  const cats = [['all','All'],['faith','Quran & Islamic'],['tools','Tools & productivity'],['news','News & media'],['kids','Kids']];
+  const img = (src, alt='') => `<img src="${src}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer">`;
+
+  function render(cat){
+    document.getElementById('appGrid').innerHTML = apps.filter(a => cat==='all' || a.cat===cat).map(a => `
+      <div class="app">
+        ${img(a.icon)}
+        <div>
+          <h3>${a.name}</h3>
+          <p>${a.desc}</p>
+          <div class="stores">
+            ${a.ios ? `<a class="store" href="${a.ios}">${apple}App Store</a>` : ''}
+            ${a.android ? `<a class="store" href="https://play.google.com/store/apps/details?id=${a.android}">${play}Google Play</a>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('filters').innerHTML = cats.map(([k,l]) =>
+    `<button class="filter${k==='all'?' on':''}" data-cat="${k}">${l} <span style="opacity:.7">${k==='all'?apps.length:apps.filter(a=>a.cat===k).length}</span></button>`).join('');
+  document.getElementById('filters').addEventListener('click', e => {
+    const b = e.target.closest('.filter'); if(!b) return;
+    document.querySelectorAll('.filter').forEach(x => x.classList.toggle('on', x===b));
+    render(b.dataset.cat);
+  });
+  render('all');
+
+  document.getElementById('strip').innerHTML = apps.slice(0,10).map(a => img(a.icon, a.name)).join('');
+
+  const book = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8Z"/></svg>';
+  const repos = [
+    ['MKQRScanner','A lightweight, straightforward QR & barcode scanner'],
+    ['KHRatingView','Star rating view'],
+    ['KHProgressDialog','Progress dialog'],
+    ['KHLoadingView','Loading view'],
+    ['AppDelegatePlug','A pluggable AppDelegate'],
+  ];
+  document.getElementById('ossGrid').innerHTML = repos.map(([r,d]) => `
+    <a class="repo" href="https://github.com/MKHGLab/${r}">
+      <h3>${book}${r}</h3><p>${d} for iOS</p><small><span class="dot"></span>Swift</small>
+    </a>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
