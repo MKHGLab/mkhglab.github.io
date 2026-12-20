@@ -1,12 +1,12 @@
 :root{
   --bg:#ffffff; --bg2:#f5f8f7; --card:#ffffff; --text:#0f172a; --muted:#5b6474;
-  --line:#e3e8e6; --accent:#059669; --accent2:#0ea5e9; --chip:#e7f6f0; --chipText:#065f46;
+  --line:#e3e8e6; --accent:#3E8A51; --accent2:#4CA055; --chip:#e9f4ec; --chipText:#2c6b3c;
   --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#0a0f0d; --bg2:#0f1513; --card:#131a18; --text:#e7ecea; --muted:#9aa7a2;
-    --line:#21302b; --accent:#34d399; --accent2:#38bdf8; --chip:#12302a; --chipText:#a7f3d0;
+    --line:#21302b; --accent:#6cc07a; --accent2:#8fd49a; --chip:#16301d; --chipText:#b9e6c1;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   }
 }
@@ -21,8 +21,10 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);letter-spacing:-.01em}
 .brand:hover{text-decoration:none}
-.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));
-      color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.logo{width:30px;height:30px;display:block}
+.wordmark b{font-weight:800}.wordmark{font-weight:300}
+.hero-logo{width:84px;height:84px;display:block;margin:0 auto 20px}
+footer .flogo{width:18px;height:18px;vertical-align:-3px;margin-right:8px;display:inline-block}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 nav ul a{color:var(--muted);font-size:.94rem;font-weight:500}
 nav ul a:hover,nav ul a.on{color:var(--text);text-decoration:none}

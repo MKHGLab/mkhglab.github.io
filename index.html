@@ -9,17 +9,18 @@
 <meta property="og:description" content="An independent studio with 26 apps on the App Store and Google Play.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mkhglab.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23059669'/><text x='50' y='64' font-size='34' text-anchor='middle' fill='white' font-family='system-ui' font-weight='800'>MK</text></svg>">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
 <style>
   :root{
     --bg:#ffffff; --bg2:#f5f8f7; --card:#ffffff; --text:#0f172a; --muted:#5b6474;
-    --line:#e3e8e6; --accent:#059669; --accent2:#0ea5e9; --chip:#e7f6f0; --chipText:#065f46;
+    --line:#e3e8e6; --accent:#3E8A51; --accent2:#4CA055; --chip:#e9f4ec; --chipText:#2c6b3c;
     --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
   }
   @media (prefers-color-scheme:dark){
     :root{
       --bg:#0a0f0d; --bg2:#0f1513; --card:#131a18; --text:#e7ecea; --muted:#9aa7a2;
-      --line:#21302b; --accent:#34d399; --accent2:#38bdf8; --chip:#12302a; --chipText:#a7f3d0;
+      --line:#21302b; --accent:#6cc07a; --accent2:#8fd49a; --chip:#16301d; --chipText:#b9e6c1;
       --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
     }
   }
@@ -36,8 +37,10 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);letter-spacing:-.01em}
   .brand:hover{text-decoration:none}
-  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));
-        color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+  .logo{width:30px;height:30px;display:block}
+.wordmark b{font-weight:800}.wordmark{font-weight:300}
+.hero-logo{width:84px;height:84px;display:block;margin:0 auto 20px}
+footer .flogo{width:18px;height:18px;vertical-align:-3px;margin-right:8px;display:inline-block}
   nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
   nav ul a{color:var(--muted);font-size:.94rem;font-weight:500}
   nav ul a:hover{color:var(--text);text-decoration:none}
@@ -123,7 +126,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo">MK</span>MKHG Lab</a>
+    <a class="brand" href="#top"><img class="logo" src="logo.svg" alt="" width="30" height="30"><span class="wordmark"><b>MKHG</b> Lab</span></a>
     <ul>
       <li><a href="#apps">Apps</a></li>
       <li><a href="#open-source">Open source</a></li>
@@ -136,6 +139,7 @@
 
 <header class="hero" id="top">
   <div class="wrap">
+    <img class="hero-logo" src="logo.svg" alt="MKHG Lab logo" width="84" height="84">
     <span class="eyebrow">Independent app studio · since 2013</span>
     <h1>Small, useful apps for <span class="grad">everyday life</span>.</h1>
     <p class="lead">MKHG Lab makes iOS and Android apps for faith, money, documents and news. They're simple, fast and built with care.</p>
@@ -223,7 +227,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> MKHG Lab</span>
+    <span><img class="flogo" src="logo.svg" alt="">© <span id="yr"></span> MKHG Lab</span>
     <span><a href="privacy.html">Privacy policy</a> · <a href="contact.html">Contact</a> · <a href="https://github.com/MKHGLab">GitHub</a></span>
   </div>
 </footer>

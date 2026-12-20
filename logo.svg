@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="MKHG Lab">
+  <rect x="0" y="0" width="48.5" height="48.5" fill="#3E8A51"/>
+  <rect x="51.5" y="0" width="48.5" height="48.5" fill="#4CA055"/>
+  <rect x="0" y="51.5" width="48.5" height="48.5" fill="#B7282E"/>
+  <rect x="51.5" y="51.5" width="48.5" height="48.5" fill="#B7282E"/>
+  <g fill="#ffffff" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="36" text-anchor="middle">
+    <text x="24.25" y="37">M</text><text x="75.75" y="37">K</text>
+    <text x="24.25" y="88.5">H</text><text x="75.75" y="88.5">G</text>
+  </g>
+</svg>
