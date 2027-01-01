@@ -51,7 +51,7 @@
     <tr><td><a href="#notifications">Push notifications</a></td><td>A notification token for your device and the topics you choose</td><td>Firebase Cloud Messaging (Google)</td></tr>
     <tr><td><a href="#purchases">Purchases</a></td><td>Purchase and subscription details, without your payment details</td><td>Apple or Google, and RevenueCat in some Apps</td></tr>
     <tr><td><a href="#accounts">Accounts</a></td><td>Name, email address and profile photo, where your sign-in method provides them</td><td>Firebase Authentication (Google), and Apple or Google if you sign in with them</td></tr>
-    <tr><td><a href="#old-records">Older App versions</a></td><td>User records, which may include name, email address or location, and RevEx backups made with a mobile number and PIN. We no longer accept these</td><td>Our Google Firebase database</td></tr>
+    <tr><td><a href="#old-backups">Older RevEx backups</a></td><td>Mobile number, PIN and transactions. We no longer accept these</td><td>Our Google Firebase database</td></tr>
     <tr><td><a href="#drive">Google Drive backup</a></td><td>The App's data and settings</td><td>Your own Google Drive</td></tr>
     <tr><td><a href="#location">Location features</a></td><td>Your location, to find a place name or nearby places</td><td>The map or location service used by the App or your device</td></tr>
   </tbody>
@@ -92,14 +92,6 @@
 <p>You can delete a RevEx account inside the App, in the account and data settings. You can also email us and ask us to delete it.</p>
 <p id="old-backups"><strong>Older RevEx backups.</strong> An earlier Android version of RevEx let people back up using a mobile number and PIN. The mobile number, PIN and transactions in those backups are still stored in our Google Firebase database. Restoring them in the App is no longer available. Deleting your RevEx account does not delete an older backup. To ask for a copy or to have it deleted, email us. We may ask you to show that the mobile number is yours.</p>
 
-<h2 id="old-records">Records From Older App Versions</h2>
-<p>Some Apps created user records in our Google Firebase database when people signed in with Google. Depending on the App, a record may contain:</p>
-<ul>
-  <li><strong>Magic Slate and Hifz Quran:</strong> name, email address, Google account ID and a notification token. Hifz Quran records may also contain a score, whether the person was online, and when the record was last updated.</li>
-  <li><strong>Find Near Me:</strong> Google account ID, location (latitude and longitude), a notification token and whether the person was online.</li>
-</ul>
-<p>We have blocked the Apps from reading, adding to or changing these records, but the records are still stored. To ask what we hold about you or your child, or to have it deleted, email us.</p>
-
 <h2 id="drive">Google Drive Backup</h2>
 <p>Some Apps offer an optional backup to your own Google Drive. If you turn it on:</p>
 <ul>
@@ -110,7 +102,7 @@
 </ul>
 
 <h2 id="location">Location</h2>
-<p>Some Apps, such as prayer time and nearby place Apps, ask for your location to do their job. Your location may be sent to a map or location service, such as Apple's or Google's, to find the name of your area or places near you. Find Near Me used to save a location in our database; see <a href="#old-records">Records From Older App Versions</a>. Our Apps no longer do this. You can refuse or withdraw location permission at any time, though some features may then not work or may need you to choose a place yourself.</p>
+<p>Some Apps, such as prayer time and nearby place Apps, ask for your location to do their job. Your location may be sent to a map or location service, such as Apple's or Google's, to find the name of your area or places near you. You can refuse or withdraw location permission at any time, though some features may then not work or may need you to choose a place yourself.</p>
 
 <h2>Device Permissions</h2>
 <p>An App asks only for the permissions its features need. Typical ones are:</p>
@@ -149,7 +141,6 @@
   <li>Drawings and settings stay on the device. A drawing leaves the device only if someone chooses to share it and picks where to send it.</li>
   <li>If the App shows ads, every ad request is marked as coming from a children's app and limited to ads rated for general audiences. The ads are not personalised.</li>
   <li>The App may send usage statistics and crash reports, as described above. In My Slate these include the letters practised and the result, the pictures coloured, and the paper or theme chosen. They are not linked to a name or account.</li>
-  <li>Older versions of Magic Slate had Google sign-in and saved the name and email address of the account used. See <a href="#old-records">Records From Older App Versions</a>.</li>
 </ul>
 <p>Parents and guardians can write to us to ask about a child's information, or to ask us to delete it or stop collecting it. If you believe a child has given us personal information in another App, please tell us and we will deal with it promptly.</p>
 
@@ -161,7 +152,7 @@
   <li><strong>On your device:</strong> kept until you delete it, clear the App's data or uninstall the App. Your device's own backup may still hold a copy.</li>
   <li><strong>In Google Drive:</strong> kept until you delete the backup or remove the App's access to Drive.</li>
   <li><strong>Accounts:</strong> kept until you delete the account or ask us to delete it.</li>
-  <li><strong>Older RevEx backups and records from older App versions:</strong> kept until we remove them or you ask us to delete yours.</li>
+  <li><strong>Older RevEx backups:</strong> kept until we remove them or you ask us to delete yours.</li>
   <li><strong>Ads, statistics, crash reports and purchases:</strong> kept by the services that process them, for the periods set by those services or in our settings with them.</li>
 </ul>
 
